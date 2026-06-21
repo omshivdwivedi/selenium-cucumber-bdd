@@ -8,16 +8,18 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.PropertyReader;
 
 
 public class LoginPage {
 
      private WebDriver driver;
-     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20000));
+     WebDriverWait wait;
 
     public LoginPage(WebDriver Driver)
      {
         driver = Driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         PageFactory.initElements(driver, this);
      }
 
@@ -36,12 +38,13 @@ public class LoginPage {
 
     public void gotoLoginPage() {
 
-        driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+        String url = PropertyReader.getProperty("loginPageurl");
+        driver.get(url);
         wait.until(ExpectedConditions.elementToBeClickable(btnSubmit));
     }
 
-        public void Login() {
-
+    public void Login() 
+    {
         txtUsername.sendKeys("Admin");
         txtPassword.sendKeys("admin123");
         btnSubmit.click();
@@ -51,6 +54,7 @@ public class LoginPage {
     {
         txtUsername.sendKeys("Admin");
     }
+    
      public void enterPassword()
     {
          txtPassword.sendKeys("admin123");
